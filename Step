@@ -1,0 +1,299 @@
+--[[ 
+    ZENITH DUAL-CORE V31 | PROTECTED & FIXED
+    Loadstring compatible 
+]]--
+
+local _v1 = "AetherHubZenith"
+local _v2 = {25, 25, 30}
+local _v3 = {0, 255, 120}
+
+local function _dec(_in)
+    local _out = ""
+    for i = 1, #_in do _out = _out .. string.char(_in[i]) end
+    return _out
+end
+
+local _S_PL = game:GetService(_dec({80, 108, 97, 121, 101, 114, 115}))
+local _S_RS = game:GetService(_dec({82, 101, 112, 108, 105, 99, 97, 116, 101, 100, 83, 116, 111, 114, 97, 103, 101}))
+local _S_CG = game:GetService(_dec({67, 111, 114, 101, 71, 117, 105}))
+local _S_TS = game:GetService(_dec({84, 119, 101, 101, 110, 83, 101, 114, 118, 105, 99, 101}))
+local _S_UI = game:GetService(_dec({85, 115, 101, 114, 73, 110, 112, 117, 116, 83, 101, 114, 118, 105, 99, 101}))
+local _S_HS = game:GetService(_dec({72, 116, 116, 112, 83, 101, 114, 118, 105, 99, 101}))
+local _S_GS = game:GetService(_dec({71, 117, 105, 83, 101, 114, 118, 105, 99, 101}))
+
+local _LP = _S_PL.LocalPlayer
+-- FIXED: Using a more robust check for PlayerGui to prevent Infinite Yield
+local _PG = _LP:FindFirstChildOfClass("PlayerGui") or _LP:WaitForChild("PlayerGui", 10)
+local _RC = require(_S_RS:WaitForChild(_dec({82, 101, 98, 105, 114, 116, 104, 67, 111, 110, 102, 105, 103})))
+
+local _ST = {f = false, r = false, m = false}
+local _RT = true
+local _CM = ""
+local _DI = "uTQjQTkWgj"
+local _DU = _dec({104, 116, 116, 112, 115, 58, 47, 47, 100, 105, 115, 99, 111, 114, 100, 46, 103, 103, 47}) .. _DI
+
+if _S_CG:FindFirstChild(_v1) then _S_CG[_v1]:Destroy() end
+
+local _SG = Instance.new("ScreenGui", _S_CG)
+_SG.Name = _v1
+_SG.IgnoreGuiInset = true
+
+local _HL = Instance.new("Frame", _SG)
+_HL.AnchorPoint = Vector2.new(0.5, 0.5)
+_HL.Position = UDim2.new(0.5, 0, 0.4, 0)
+_HL.Size = UDim2.new(0, 350, 0, 250)
+_HL.BackgroundTransparency = 1
+
+local _GB = Instance.new("Frame", _HL)
+_GB.Size = UDim2.new(1, 0, 1, 0)
+_GB.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", _GB).CornerRadius = UDim.new(0, 14)
+
+local _BG = Instance.new("UIGradient", _GB)
+_BG.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0.00, Color3.fromRGB(0, 255, 120)),
+    ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 180, 255)),
+    ColorSequenceKeypoint.new(1.00, Color3.fromRGB(0, 255, 120)),
+})
+
+local _CF = Instance.new("Frame", _GB)
+_CF.Size = UDim2.new(1, -4, 1, -4)
+_CF.Position = UDim2.new(0, 2, 0, 2)
+_CF.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+_CF.ClipsDescendants = true 
+Instance.new("UICorner", _CF).CornerRadius = UDim.new(0, 12)
+
+local _BP = Instance.new("Frame", _CF)
+_BP.Size = UDim2.new(1, 0, 1, 0)
+_BP.BackgroundTransparency = 1
+_BP.ZIndex = 1
+
+local function _SD()
+    local d = Instance.new("Frame", _BP)
+    local s = math.random(2, 5)
+    d.Size = UDim2.new(0, s, 0, s)
+    d.Position = UDim2.new(math.random(), 0, math.random(), 0)
+    d.BackgroundColor3 = Color3.fromRGB(0, 255, 120)
+    d.BackgroundTransparency = 1 
+    d.BorderSizePixel = 0
+    Instance.new("UICorner", d).CornerRadius = UDim.new(1, 0)
+    local dX, dY = (math.random()-0.5)*0.3, (math.random()-0.5)*0.3
+    local tPos = UDim2.new(d.Position.X.Scale + dX, 0, d.Position.Y.Scale + dY, 0)
+    local dur = math.random(10, 15)
+    task.spawn(function()
+        _S_TS:Create(d, TweenInfo.new(3), {BackgroundTransparency = 0.4}):Play()
+        local m = _S_TS:Create(d, TweenInfo.new(dur, Enum.EasingStyle.Linear), {Position = tPos})
+        m:Play()
+        task.wait(dur - 3)
+        _S_TS:Create(d, TweenInfo.new(3), {BackgroundTransparency = 1}):Play()
+        task.wait(3)
+        d:Destroy()
+    end)
+end
+
+task.spawn(function()
+    while _RT do
+        if not _ST.m and #_BP:GetChildren() < 50 then _SD() end
+        task.wait(0.2)
+    end
+end)
+
+local _NV = Instance.new("Frame", _CF)
+_NV.Size = UDim2.new(1, 0, 0, 45)
+_NV.BackgroundTransparency = 1
+_NV.ZIndex = 5
+
+local _TL = Instance.new("TextLabel", _NV)
+_TL.Text = "AETHERHUB <font color='#00ff88'>ZENITH</font>"
+_TL.RichText = true
+_TL.Font = Enum.Font.GothamBold
+_TL.TextSize = 16
+_TL.TextColor3 = Color3.fromRGB(240, 240, 240)
+_TL.Size = UDim2.new(1, 0, 1, 0)
+_TL.BackgroundTransparency = 1
+
+local _CL = Instance.new("Frame", _NV)
+_CL.Size = UDim2.new(0, 70, 0, 30)
+_CL.Position = UDim2.new(1, -80, 0.5, -15)
+_CL.BackgroundTransparency = 1
+
+local function _NB(t, c, x)
+    local b = Instance.new("TextButton", _CL)
+    b.Size = UDim2.new(0, 26, 0, 26)
+    b.Position = x
+    b.BackgroundColor3 = Color3.fromRGB(unpack(_v2))
+    b.Text = t
+    b.TextColor3 = c
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 14
+    Instance.new("UICorner", b).CornerRadius = UDim.new(1, 0)
+    return b
+end
+
+local _MNB = _dec({226, 128, 148}) -- encoded dash
+local _CXB_btn = _NB("—", Color3.fromRGB(0, 180, 255), UDim2.new(0, 0, 0, 2))
+local _CX_btn = _NB("×", Color3.fromRGB(255, 80, 80), UDim2.new(0, 35, 0, 2))
+
+local _MN = Instance.new("Frame", _CF)
+_MN.Size = UDim2.new(1, 0, 1, -45)
+_MN.Position = UDim2.new(0, 0, 0, 45)
+_MN.BackgroundTransparency = 1
+_MN.ZIndex = 3
+
+local function _AT(l, y)
+    local b = Instance.new("TextButton", _MN)
+    b.Size = UDim2.new(1, -30, 0, 40)
+    b.Position = UDim2.new(0, 15, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+    b.Text = "  " .. l
+    b.Font = Enum.Font.GothamMedium
+    b.TextColor3 = Color3.fromRGB(180, 180, 180)
+    b.TextSize = 14
+    b.TextXAlignment = Enum.TextXAlignment.Left
+    b.ZIndex = 4
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+    local d = Instance.new("Frame", b)
+    d.Size = UDim2.new(0, 10, 0, 10)
+    d.Position = UDim2.new(1, -25, 0.5, -5)
+    d.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    d.ZIndex = 5
+    Instance.new("UICorner", d).CornerRadius = UDim.new(1, 0)
+    return b, d
+end
+
+local _FB, _FD = _AT("Auto Collect", 10)
+local _RB, _RD = _AT("Auto Rebirth", 60)
+
+local _SB = Instance.new("Frame", _MN)
+_SB.Size = UDim2.new(1, -30, 0, 85)
+_SB.Position = UDim2.new(0, 15, 0, 110)
+_SB.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
+_SB.ZIndex = 3
+Instance.new("UICorner", _SB).CornerRadius = UDim.new(0, 8)
+
+local _LG = Instance.new("TextLabel", _SB)
+_LG.Size = UDim2.new(1, -20, 0, 40)
+_LG.Position = UDim2.new(0, 12, 0, 5)
+_LG.BackgroundTransparency = 1
+_LG.Font = Enum.Font.Code
+_LG.TextSize = 11
+_LG.TextColor3 = Color3.fromRGB(150, 150, 150)
+_LG.TextXAlignment = Enum.TextXAlignment.Left
+_LG.RichText = true
+_LG.ZIndex = 4
+
+local _DC = Instance.new("ImageButton", _SB)
+_DC.Size = UDim2.new(0, 45, 0, 45)
+_DC.Position = UDim2.new(1, -55, 0.5, -22.5)
+_DC.BackgroundTransparency = 1
+_DC.Image = "rbxassetid://135550354937113"
+_DC.ImageColor3 = Color3.fromRGB(114, 137, 218)
+_DC.ZIndex = 25
+
+_DC.MouseButton1Click:Connect(function()
+    if setclipboard then setclipboard(_DU) end
+    _CM = "<font color='#5865F2'>LINK COPIED!</font>"
+    task.delay(3, function() _CM = "" end)
+    local r = (syn and syn.request) or (http and http.request) or http_request or (Fluxus and Fluxus.request) or request
+    if r then pcall(function() r({Url = "http://127.0.0.1:6463/rpc?v=1", Method = "POST", Headers = {["Content-Type"] = "application/json", ["Origin"] = "https://discord.com"}, Body = _S_HS:JSONEncode({cmd = "INVITE_BROWSER", args = {code = _DI}, nonce = _S_HS:GenerateGUID(false)})}) end) end
+    pcall(function() _S_GS:OpenBrowserWindow(_DU) end)
+end)
+
+local _BB = Instance.new("Frame", _SB)
+_BB.Size = UDim2.new(0, 130, 0, 14)
+_BB.Position = UDim2.new(0, 12, 0, 55)
+_BB.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+_BB.Visible = false
+_BB.ZIndex = 4
+Instance.new("UICorner", _BB).CornerRadius = UDim.new(0, 4)
+
+local _BFL = Instance.new("Frame", _BB)
+_BFL.Size = UDim2.new(0, 0, 1, 0)
+_BFL.BackgroundColor3 = Color3.fromRGB(0, 255, 136)
+_BFL.ZIndex = 5
+Instance.new("UICorner", _BFL).CornerRadius = UDim.new(0, 4)
+
+local _BL = Instance.new("TextLabel", _BB)
+_BL.Size = UDim2.new(1, 0, 1, 0)
+_BL.BackgroundTransparency = 1
+_BL.Text = "0%"
+_BL.TextColor3 = Color3.fromRGB(255, 255, 255)
+_BL.Font = Enum.Font.GothamBold
+_BL.TextSize = 9
+_BL.ZIndex = 6
+
+-- FIXED DRAG LOGIC
+local _Dr, _DIp, _DS, _SP
+local function _UP(i)
+    local d = i.Position - _DS
+    _HL.Position = UDim2.new(_SP.X.Scale, _SP.X.Offset + d.X, _SP.Y.Scale, _SP.Y.Offset + d.Y)
+end
+
+_NV.InputBegan:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 then
+        _Dr = true; _DS = i.Position; _SP = _HL.Position
+        i.Changed:Connect(function() 
+            if i.UserInputState == Enum.UserInputState.End then _Dr = false end 
+        end)
+    end
+end)
+_NV.InputChanged:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseMovement then _DIp = i end end)
+_S_UI.InputChanged:Connect(function(i) if i == _DIp and _Dr then _UP(i) end end)
+
+local function _GC()
+    local v = 117047 
+    pcall(function()
+        if _PG then
+            local r = _PG.RebirthGui.Arkaplan.RebirthMenu.CurrentRebirth.Valuetext.Text
+            local c = tonumber(string.match(r, "%d+")) or 0
+            v = _RC.BasePrices[c + 1] or _RC.BasePrices[#_RC.BasePrices]
+            if c + 1 > #_RC.BasePrices then for i = #_RC.BasePrices + 1, c + 1 do v = v * _RC.MultiplierAfterLast end end
+        end
+    end)
+    return math.floor(v)
+end
+
+_CXB_btn.MouseButton1Click:Connect(function()
+    _ST.m = not _ST.m
+    local g = _ST.m and UDim2.new(0, 350, 0, 46) or UDim2.new(0, 350, 0, 250)
+    _S_TS:Create(_HL, TweenInfo.new(0.4, Enum.EasingStyle.Quart), {Size = g}):Play()
+    _MN.Visible = not _ST.m
+end)
+
+_CX_btn.MouseButton1Click:Connect(function() _RT = false; _SG:Destroy() end)
+
+_FB.MouseButton1Click:Connect(function()
+    _ST.f = not _ST.f
+    _S_TS:Create(_FD, TweenInfo.new(0.3), {BackgroundColor3 = _ST.f and Color3.fromRGB(unpack(_v3)) or Color3.fromRGB(60, 60, 60)}):Play()
+end)
+
+_RB.MouseButton1Click:Connect(function()
+    _ST.r = not _ST.r; _BB.Visible = _ST.r
+    _S_TS:Create(_RD, TweenInfo.new(0.3), {BackgroundColor3 = _ST.r and Color3.fromRGB(unpack(_v3)) or Color3.fromRGB(60, 60, 60)}):Play()
+end)
+
+task.spawn(function()
+    while _RT do
+        task.wait(0.1)
+        local c = _LP.Character; local r = c and c:FindFirstChild("HumanoidRootPart")
+        local s = ""
+        if _ST.f and r then
+            for _, v in pairs(workspace:GetDescendants()) do if v.Name == "button1" and v:FindFirstChild("TouchInterest") then firetouchinterest(r, v, 0); firetouchinterest(r, v, 1) end end
+            s = "COLLECT: <font color='#00ff88'>ACTIVE</font>\n"
+        else s = "COLLECT: IDLE\n" end
+        local cc = _GC()
+        pcall(function()
+            if _PG then
+                local pt = _PG.RebirthGui.Arkaplan.RebirthMenu.Progress.Frame.TextLabel.Text
+                local p = tonumber(string.match(pt, "%d+")) or 0
+                if _ST.r then
+                    _S_RS.RebirthEvent:FireServer(cc)
+                    s = s .. "REBIRTH: <font color='#00ff88'>AUTO</font> (" .. cc .. ")"
+                    _BFL.Size = UDim2.new(p/100, 0, 1, 0); _BL.Text = p .. "%"
+                else s = s .. "REBIRTH: READY" end
+            end
+        end)
+        if _CM ~= "" then s = s .. "\n" .. _CM end
+        _LG.Text = s; _BG.Rotation = (_BG.Rotation + 2) % 360
+    end
+end)
